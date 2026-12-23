@@ -61,7 +61,7 @@ main{padding-top:22px}.head{display:flex;justify-content:space-between;align-ite
 <div id="tiles"></div>
 <div class="card" id="pendBox"><div class="head"><h2 id="pendH">Pending</h2></div><div class="cards" id="pend"></div><button class="wa" id="remAll" style="width:100%;margin-top:10px"></button><button id="nums" style="width:100%;margin-top:10px" hidden>Load WhatsApp numbers from file</button></div>
 <div class="card" id="paidBox"><div class="head"><h2 id="paidH">Paid</h2></div><div class="cards" id="paid"></div><button id="group" class="own" style="width:100%;margin-top:10px" hidden>Share progress in family group</button></div>
-<div class="card"><div class="head"><h2>Party details</h2></div><div id="facts"></div><h3 id="when" hidden></h3><p id="where" hidden></p><a class="btn" id="whereMap" style="width:100%;margin-top:6px" target="_blank" rel="noopener">Open map</a></div>
+<div class="card"><div class="head"><h2>Party details</h2></div><div id="facts"></div><h3 id="when" hidden></h3><p id="where" hidden></p><iframe id="mapF" title="Map of the party place" loading="lazy" style="display:block;width:100%;height:220px;border:0;border-radius:12px;margin-block:6px 10px" hidden></iframe><div class="two"><a class="btn main" id="whereGo" target="_blank" rel="noopener">Directions</a><a class="btn" id="whereMap" target="_blank" rel="noopener">Open map</a></div></div>
 <div class="card"><div class="head"><h2>Food</h2><button data-t="food">Full menu</button></div><div id="strip"></div></div>
 <div class="card own"><div class="head"><h2>Still to do</h2><button data-t="jobs">All jobs</button></div><div id="todo"></div><button id="todoUse" style="width:100%;margin-top:10px" onclick="document.getElementById('usual').click()" hidden>Add usual party jobs</button></div>
 <div class="card own"><div class="head"><h2>Latest spending</h2><button data-t="spend">Add</button></div><div id="recent"></div></div>
@@ -156,4 +156,4 @@ dialog::backdrop{background:#2C2830cc}dialog form,dialog .g{display:grid;gap:14p
 <div class="chips" id="tones"></div><label>Message<textarea id="rMsg" rows="9"></textarea></label>
 <a class="btn wa" id="rGo" target="_blank" rel="noopener">Open in WhatsApp</a>
 <div class="row"><button type="button" data-x>Close</button><button type="button" id="rCopy">Copy</button><button type="button" id="rNext">Next</button></div></div></dialog>
-<script src="app.js?v=6"></script></body></html>
+<script src="app.js?v=7"></script></body></html>
