@@ -1,7 +1,7 @@
 {
 const local=(()=>{const K='family-party-app',urls={},subs=[];let d,idb;
  try{d=JSON.parse(localStorage.getItem(K))}catch{}
- if(!d){d={'party/main':{name:'Family New Year party',date:'2027-01-01',place:'Kondrupadu konda',share:2000,cc:'91'}};['Chicken biryani','Mutton curry','Chicken fry (BBQ grilled)','Raita','Gongura','Khatta','Sweet','Ice cream','Cool drinks','Tent and chairs','Water bottles'].forEach((name,i)=>d['menu/f'+i]={name,pic:i<9?'food':'tent',createdAt:i})}
+ if(!d||!Object.keys(d).some(k=>/^(members|jobs|places)/.test(k))){d={'party/main':{name:'Family New Year party',date:'2027-01-01',place:'Kondrupadu konda',cc:'91',guest:true}};['Babu','Allabakshi','Johnvali','Rajak','Khaleel','Bujjulu','Basha','Karimulla','Nagulmeera','Nagulmeera IT','Imamvali','Moulali'].forEach((name,i)=>d['members/g'+i]={name,createdAt:i});['Chicken biryani','Mutton curry','Chicken fry (BBQ grilled)','Raita','Gongura','Khatta','Sweet','Ice cream','Cool drinks','Tent and chairs','Water bottles'].forEach((name,i)=>d['menu/f'+i]={name,pic:i<9?'food':'tent',createdAt:i})}
  const save=n=>{try{localStorage.setItem(K,JSON.stringify(n))}catch{throw{code:'quota_exceeded'}}d=n;subs.forEach(f=>f())},uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8),
  tx=(m,f)=>new Promise((y,n)=>{const q=f(idb.transaction('img',m).objectStore('img'));q.onsuccess=()=>y(q.result);q.onerror=()=>n(q.error)}),
  doc=p=>({set:async v=>save({...d,[p]:v}),update:async v=>{if(!d[p])throw{};save({...d,[p]:{...d[p],...v}})},delete:async()=>{const n={...d};delete n[p];save(n)},onSnapshot:f=>{const g=()=>f({data:()=>d[p]});subs.push(g);g()}});
@@ -17,7 +17,7 @@ let db,assets,ready=false,party={},mem=[],places=[],jobs=[],menu=[],fdFor=null,t
 const cols=['#F3BF4C'];
 const credits=[['Chicken biryani','Chicken_Hyderabadi_Biryani.JPG','Dheerajk88','CC BY-SA 4.0'],['Mutton curry','Odia_Mutton_Curry_(Mansha_Tarkari).jpg','Satwik Cuttack','CC BY-SA 4.0'],['Chicken fry (BBQ grilled)','Tandoori_chicken_grill.jpg','Nitinshrinivas','CC BY-SA 4.0'],['Raita','Boondi_Raita.jpg','Ravi Dwivedi','CC BY-SA 4.0'],['Gongura','Gongura_Pickle.jpg','Chandu100','CC BY-SA 4.0'],['Khatta','Baigan_Ka_Salan.JPG','Preeti gupte rajesh','CC BY-SA 4.0'],['Sweet','Bowl_of_Gulab_Jamun.JPG','Ali A. Fazal','CC BY-SA 3.0'],['Ice cream','Strawberry-Vanilla_mix_Ice_Cream.jpg','Doggo19292','CC BY-SA 4.0'],['Cool drinks','Tumbler_of_cola_with_ice.jpg','Simon Cousins','CC BY 2.0'],['Tent and chairs','Party_Tent.JPG','Don Williams','CC BY 3.0'],['Water bottles','Bottle_of_Water.jpg','Jiafei Slay Queen','CC0']];
 const heads=m=>Math.max(1,+m.heads||1),own=m=>m.amount!=null&&m.amount!=='',due=m=>own(m)?+m.amount||0:heads(m)*(+party.share||0),
- st=m=>own(m)&&!+m.amount?'yes':!m.paidAt?'no':(+m.received||0)<due(m)?'part':'yes',left=m=>Math.max(0,due(m)-(m.paidAt?+m.received||0:0));
+ st=m=>party.guest?'yes':own(m)&&!+m.amount?'yes':!m.paidAt?'no':(+m.received||0)<due(m)?'part':'yes',left=m=>Math.max(0,due(m)-(m.paidAt?+m.received||0:0));
 const say=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3500)};
 const run=async f=>{if(!db||!ready){say('Saved list is not ready yet. Try again in a moment.');return false}try{await f();return true}catch(e){say(e?.code==='quota_exceeded'?'Phone storage for this app is full.':'Could not save. Try again.');return false}};
 const num=p=>{let d=String(p||'').replace(/[^\d+]/g,'');if(d[0]==='+')return d.slice(1);d=d.replace(/^00/,'+');if(d[0]==='+')return d.slice(1);d=d.replace(/^0+/,'');return d.length<=10&&d?(party.cc||'91')+d:d};
@@ -31,7 +31,7 @@ function lights(){const s=$('lights'),W=s.clientWidth||360,per=W<560?5:W<760?8:1
 function draw(){
  const paid=mem.filter(m=>st(m)==='yes'),un=mem.filter(m=>st(m)!=='yes'),got=mem.reduce((a,m)=>a+(m.paidAt?+m.received||0:0),0),tar=mem.reduce((a,m)=>a+due(m),0);
  $('pname').textContent=party.name||'Family party';
- $('pmeta').textContent=[day(party.date),party.place,party.share?rs(party.share)+' per person':''].filter(Boolean).join(' · ')||'Set the date, share and UPI ID';
+ $('pmeta').textContent=[day(party.date),toGo(),party.place,party.share?rs(party.share)+' per person':''].filter(Boolean).join(' · ')||'Set the date, share and UPI ID';guest();
  $('got').textContent=rs(got);$('target').textContent=tar?'collected of '+rs(tar):'collected';$('cnt').textContent=paid.length+' / '+mem.length;lights();
  $('remAll').hidden=!un.length;$('remAll').textContent=`Remind ${un.length} not paid on WhatsApp`;
  $('filters').hidden=$('group').hidden=!mem.length;$('find').hidden=mem.length<8;
@@ -115,6 +115,11 @@ $('fdShot').onchange=async()=>{const f=$('fdShot').files[0],x=menu.find(y=>y.id=
  if(await run(()=>db.doc('menu/'+x.id).update({photo:id}))){if(x.photo)try{await assets.delete(x.photo)}catch{}say(x.name+' photo changed')}};
 $('menuShare').onclick=()=>shareText('Share the food menu',`${party.name||'Family get-together'} food menu 🍽️\n\n${menu.map((x,i)=>`${i+1}. ${x.name}`).join('\n')}\n\nCome hungry!`);
 $('usual').onclick=async()=>{let n=Date.now();$('usual').hidden=true;await run(async()=>{for(const text of ['Book the place','Fix the food menu','Order the cake','Music and speaker','Games and small prizes','Travel for elders','Family group photo'])await db.collection('jobs').add({text,who:'',cost:0,done:false,createdAt:n++})})};
+// Family view: names and food only. The organiser loads the private member file once to manage payments.
+function toGo(){const n=Math.ceil((new Date(party.date+'T00:00')-Date.now())/864e5);return n>1?n+' days to go':n===1?'Tomorrow!':n===0?'Today!':''}
+function guest(){const g=!!party.guest;document.body.classList.toggle('guest',g);$('setBtn').textContent=g?'Organiser':'Party details';document.querySelector('#t-money h2').textContent=g?'Our family':'Who has paid';document.querySelector('[data-t=money]').textContent=g?'Family':'Money'}
+document.head.append(Object.assign(document.createElement('style'),{textContent:'.guest :is(.sum,#addBtn,#remAll,#filters,#find,#group,.tag,.m .row,.who .soft,.add,.food .text,[data-t=place],[data-t=jobs]){display:none!important}.guest :is(.who,#lights){pointer-events:none}.guest #lights{margin-bottom:12px}.guest #list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.guest .m{display:block;border:0;border-radius:14px;background:var(--panel);padding:8px 14px}.guest .who{display:flex;align-items:center}.guest .food li{padding-bottom:12px}'}));
+$('setBtn').onclick=()=>party.guest?$('bkLoad').click():settings();
 const ro=new ResizeObserver(lights);ro.observe($('lights').parentElement);draw();
 const sub=(k,f)=>db.collection(k).onSnapshot(s=>{f(s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)));draw()});
 (async()=>{await local.open();db=local.db;assets=local.assets;ready=true;$('note').hidden=true;
