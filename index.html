@@ -35,8 +35,8 @@ footer{padding:28px 0 40px;text-align:center}
 <p>Every family has a light. Yours switches on when your payment is received.</p>
 <div class="upi" id="upiBox" hidden><span>UPI ID<br><b id="upi"></b></span><button id="copy">Copy</button></div>
 <p id="noUpi">Your share and payment details will come to you on WhatsApp.</p>
-<a class="b" id="paid" target="_blank" rel="noopener">I have paid</a>
-<p id="hint" style="font-size:16px"></p></div></div>
+</div>
+</div>
 <footer class="w">See you all at the party!</footer>
 <script>
 // Change these four values any time, then save the file.
@@ -49,8 +49,8 @@ const $=i=>document.getElementById(i);
 $('lit').textContent=PAID>=FAMILIES?'All the lights are on!':`${PAID} of ${FAMILIES} lights are on`;
 if(UPI){$('upiBox').hidden=false;$('noUpi').hidden=true;$('upi').textContent=UPI}
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(UPI);$('copy').textContent='Copied'}catch{$('copy').textContent='Hold to copy'}};
-$('paid').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Hi, I have paid for the Family New Year Party. My screenshot:');
-$('hint').textContent=WHATSAPP?'WhatsApp opens. Press Send, then attach your payment screenshot.':'WhatsApp opens. Choose the organiser, press Send, then attach your payment screenshot.';
+// To switch on more lights, change PAID above.
+// Each light is one family.
 const day=new Date('2027-01-01T00:00:00+05:30');
 const tick=()=>{const s=Math.max(0,day-Date.now())/6e4;$('d').textContent=Math.floor(s/1440);$('h').textContent=Math.floor(s/60)%24;$('m').textContent=Math.floor(s)%60;$('count').hidden=s===0};tick();setInterval(tick,15000);
 const C=['#ffc22e','#ff6fae','#3fd6c6','#ff8a4c','#c9a2ff'],rows=Math.ceil(FAMILIES/6);let s='';
