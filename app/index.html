@@ -43,23 +43,29 @@ body:not([data-tab=money]) :is(#togo,#scene){display:none}body:not([data-tab=mon
 </div></header>
 <style>
 main{padding-top:22px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-#board{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px}#board>div{background:var(--panel);border-radius:16px;padding:14px 16px}
-#board .num{font-size:clamp(26px,8vw,34px)}
-#board .in .num{color:light-dark(#1a7f43,#6fd699)}#board .late .num{color:light-dark(#b3261e,#ffb4ab)}#board .hand{grid-column:1/-1;background:var(--sun);color:#2C2830;display:flex;justify-content:space-between;align-items:center}#board .hand .soft{color:#2C2830;font-weight:600}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-block:12px 28px}.c{background:var(--panel);border-radius:16px;padding:12px;display:grid;gap:8px;align-content:start;border-top:4px solid #d93025}.c.yes{border-color:#1e9e54}.c.part{border-color:var(--sun)}.c button{padding-inline:6px}
-.c .who{background:none;border:0;padding:0;display:flex;justify-content:start;gap:8px;text-align:left;width:100%;min-height:48px;font-weight:400}.c h3{font-size:17px}.av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--plum);color:#fff;font-size:17px}
+.dash{display:grid;gap:14px}.dash>*{margin:0}.card{background:var(--panel);border-radius:18px;padding:16px}.card h2{font-size:21px}.card .head{margin-bottom:8px}.card .head button{min-height:44px}
+@media(min-width:760px){.dash{grid-template-columns:1fr 1fr;align-items:start}#tiles{align-self:stretch}}
+#board{background:#2C2830;color:#fff;border-radius:18px;padding:18px 16px;display:grid;gap:16px}#board .soft{color:#d9cfe2}#board .up{display:flex;gap:16px;align-items:center}#board .up .num{font-size:clamp(30px,10vw,40px);color:var(--sun)}#board svg{flex:none;width:104px;height:104px}#board svg text{font:700 9px "Baloo 2",Mukta,sans-serif;fill:#fff;text-anchor:middle}
+#board .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;border-top:1px solid #ffffff2e;padding-top:14px}#board .three .num{font-size:clamp(19px,6vw,26px)}#board .late .num{color:#ff9d92}
+#tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{display:grid;color:var(--ink);text-decoration:none;justify-items:start;justify-content:start;align-content:start;text-align:left;border:0;background:var(--panel);border-radius:18px;padding:14px 16px;gap:4px;font-weight:600}.tile .num{font-size:30px;color:var(--link)}.tile .soft{font-weight:400}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:4px 14px}.c .who{background:none;border:0;padding:4px 0;display:flex;justify-content:start;gap:8px;text-align:left;width:100%;min-height:48px;font-weight:400}.c h3{font-size:17px}.av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--plum);color:#fff;font-size:17px}
+#pend{grid-template-columns:1fr;gap:0}#pend .c{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding-block:6px}#pend .who{flex:1}#pend .av{display:none}#pend .c>button:not(.who){flex:none;padding-inline:10px;font-size:15px}.line{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-block:10px}.line b{text-align:right}.line:first-child{border-top:0}.do{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:400;font-size:16px}.do input{width:24px;min-height:24px;height:24px;margin:0;flex:none;accent-color:#6B587C}
 .tag{align-self:start;font-weight:700;font-size:15px;padding:4px 12px;border-radius:99px;border:1px solid var(--soft)}.tag.paid{background:var(--sun);border-color:var(--sun);color:#2C2830}
-#info{background:var(--panel);border-radius:16px;padding:16px;display:grid;gap:12px;margin-bottom:12px}#strip{display:flex;gap:10px;overflow-x:auto}#strip figure{margin:0;flex:none;width:112px;font-size:15px;line-height:1.25}#strip img,#strip i{width:112px;height:84px;object-fit:cover;border-radius:12px;display:grid;place-items:center;margin-bottom:6px;background:var(--line)}
+#strip{display:flex;gap:10px;overflow-x:auto;margin-block:12px}#strip figure{margin:0;flex:none;width:112px;font-size:15px;line-height:1.25}#strip img,#strip i{width:112px;height:84px;object-fit:cover;border-radius:12px;display:grid;place-items:center;margin-bottom:6px;background:var(--line)}
 .er{display:grid;grid-template-columns:minmax(0,1fr) 84px auto;gap:8px;align-items:center}.er label{display:flex;align-items:center;gap:6px;min-height:44px}.ep{width:24px;min-height:24px;height:24px;margin:0!important;accent-color:#1a7f43}
 </style>
 <main class="wrap">
 <section id="t-money">
-<div id="board"><div><p class="soft">Total</p><div class="num" id="tot">₹0</div></div><div class="in"><p class="soft">Collected</p><div class="num" id="got">₹0</div></div><div class="late"><p class="soft">Pending</p><div class="num" id="due">₹0</div></div><div><p class="soft">Spent</p><div class="num" id="spent">₹0</div></div><div class="hand"><p class="soft" id="balL">Remaining in hand</p><div class="num" id="bal">₹0</div></div></div>
-<div id="pendBox"><h2 id="pendH">Pending</h2><div class="cards" id="pend"></div><button class="wa" id="remAll" style="width:100%;margin:-12px 0 28px"></button><button id="nums" style="width:100%;margin:-14px 0 28px" hidden>Load WhatsApp numbers from file</button></div>
-<div id="paidBox"><h2 id="paidH">Paid</h2><div class="cards" id="paid"></div></div>
-<h2 style="margin-bottom:12px">Party details</h2>
-<div id="info"><div><h3 id="when"></h3><p id="where"></p></div><a class="btn" id="whereMap" target="_blank" rel="noopener">Open map</a><div id="strip"></div><button data-t="food">See full food menu</button></div>
-<button id="group" style="width:100%" hidden>Share progress in family group</button>
+<div class="dash">
+<div id="board"><div class="up"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#ffffff24" stroke-width="3.6"/><circle id="ring" cx="18" cy="18" r="15.9" pathLength="100" fill="none" stroke="#F3BF4C" stroke-width="3.6" stroke-dasharray="0 100" transform="rotate(-90 18 18)"/><text id="pct" x="18" y="21">0%</text></svg><div><p class="soft">Collected</p><div class="num" id="got">₹0</div><p class="soft">of <span id="tot">₹0</span> total</p></div></div><div class="three"><div class="late"><p class="soft">Pending</p><div class="num" id="due">₹0</div></div><div><p class="soft">Spent</p><div class="num" id="spent">₹0</div></div><div><p class="soft" id="balL">Remaining in hand</p><div class="num" id="bal">₹0</div></div></div></div>
+<div id="tiles"></div>
+<div class="card" id="pendBox"><div class="head"><h2 id="pendH">Pending</h2></div><div class="cards" id="pend"></div><button class="wa" id="remAll" style="width:100%;margin-top:10px"></button><button id="nums" style="width:100%;margin-top:10px" hidden>Load WhatsApp numbers from file</button></div>
+<div class="card" id="paidBox"><div class="head"><h2 id="paidH">Paid</h2></div><div class="cards" id="paid"></div><button id="group" class="own" style="width:100%;margin-top:10px" hidden>Share progress in family group</button></div>
+<div class="card"><div class="head"><h2>Party details</h2></div><div id="facts"></div><h3 id="when" hidden></h3><p id="where" hidden></p><a class="btn" id="whereMap" style="width:100%;margin-top:6px" target="_blank" rel="noopener">Open map</a></div>
+<div class="card"><div class="head"><h2>Food</h2><button data-t="food">Full menu</button></div><div id="strip"></div></div>
+<div class="card own"><div class="head"><h2>Still to do</h2><button data-t="jobs">All jobs</button></div><div id="todo"></div><button id="todoUse" style="width:100%;margin-top:10px" onclick="document.getElementById('usual').click()" hidden>Add usual party jobs</button></div>
+<div class="card own"><div class="head"><h2>Latest spending</h2><button data-t="spend">Add</button></div><div id="recent"></div></div>
+</div>
 </section>
 <style>
 .p{border-top:1px solid var(--line);padding-block:16px;display:grid;gap:8px}.p .hd{display:flex;justify-content:space-between;gap:12px}
@@ -124,7 +130,7 @@ dialog::backdrop{background:#2C2830cc}dialog form,dialog .g{display:grid;gap:14p
 <h3>Edit other things</h3><div class="two"><button type="button" data-go="add">Add person</button><button type="button" id="allSet">Date and place</button><button type="button" data-go="spend">Spending</button><button type="button" data-go="place">Places</button><button type="button" data-go="food">Food menu</button><button type="button" data-go="jobs">Jobs</button></div></form></dialog>
 <dialog id="dSet" aria-labelledby="s0"><form id="setF"><h2 id="s0">Party details</h2>
 <label>Party name<input id="sName" maxlength="60" placeholder="Sharma family get-together"></label>
-<div class="two"><label>Party date<input id="sDate" type="date"></label><label>Pay before<input id="sDue" type="date"></label></div>
+<div class="two"><label>Party date<input id="sDate" type="date"></label><label>Start time<input id="sTime" type="time"></label></div><label>Pay before<input id="sDue" type="date"></label>
 <label>Place<input id="sPlace" maxlength="80" placeholder="Decide later in Place"></label>
 <div class="two"><label>Amount per person ₹<input id="sShare" type="number" min="0" inputmode="numeric"></label>
 <label>Country code<input id="sCc" inputmode="numeric" maxlength="4"></label></div>
@@ -150,4 +156,4 @@ dialog::backdrop{background:#2C2830cc}dialog form,dialog .g{display:grid;gap:14p
 <div class="chips" id="tones"></div><label>Message<textarea id="rMsg" rows="9"></textarea></label>
 <a class="btn wa" id="rGo" target="_blank" rel="noopener">Open in WhatsApp</a>
 <div class="row"><button type="button" data-x>Close</button><button type="button" id="rCopy">Copy</button><button type="button" id="rNext">Next</button></div></div></dialog>
-<script src="app.js?v=5"></script></body></html>
+<script src="app.js?v=6"></script></body></html>
