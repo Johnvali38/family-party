@@ -5,26 +5,24 @@
 <meta property="og:title" content="Family New Year Party">
 <meta property="og:description" content="Friday, 1 January 2027 at Kondrupadu konda. See you there!">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#2C2830">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;600;700&display=swap">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#520a30;color:#fff;font:18px/1.5 Mukta,system-ui,sans-serif;overflow-x:hidden}
+body{margin:0;background:#2C2830;color:#fff;font:18px/1.5 Mukta,system-ui,sans-serif;overflow-x:hidden}
 h1,h2,b.n{font-family:"Baloo 2",Mukta,sans-serif;line-height:1.05;margin:0}
 .w{max-width:560px;margin:auto;padding:0 20px}
-.sky{background:linear-gradient(#2c0519,#7a0f45 70%,#b32a62)}
+.sky{background:linear-gradient(#2C2830,#6B587C 75%)}
 h1{font-size:clamp(42px,13vw,64px);padding-top:32px}
 .when{font-size:20px;margin:12px 0 0}
 svg{display:block;width:100%}
 .halo{animation:g 3s ease-in-out infinite alternate}@keyframes g{from{opacity:.18}to{opacity:.4}}
 .count{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 0}
-.count div{background:#2c051980;border-radius:14px;padding:12px 4px;text-align:center}.count b{display:block;font-size:34px;color:#ffc22e}
-.pay{background:#fff;color:#2c0a1e;padding:32px 0 40px}.pay h2{font-size:32px}
-.upi{display:flex;gap:10px;align-items:center;justify-content:space-between;border:2px dashed #7a0f45;border-radius:14px;padding:12px 14px;margin:16px 0;overflow-wrap:anywhere}
-a.b,button{font:700 18px/1.2 Mukta,sans-serif;min-height:52px;border:0;border-radius:14px;padding:14px 18px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none}
-button{background:#ffc22e;color:#2c0a1e}a.b{background:#0b7a4b;color:#fff;margin-top:14px}
-:focus-visible{outline:3px solid #ffc22e;outline-offset:3px}[hidden]{display:none!important}
-footer{padding:28px 0 40px;text-align:center}
+.count div{background:#2C2830a6;border-radius:14px;padding:12px 4px;text-align:center}.count b{display:block;font-size:34px;color:#F3BF4C}
+.pay{background:#fff;color:#2C2830;padding:32px 0 40px}.pay h2{font-size:32px;color:#6B587C}
+[hidden]{display:none!important}
+footer{padding:28px 0 40px;text-align:center;color:#F3BF4C}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <div class="sky"><div class="w"><h1>Family New Year Party</h1>
@@ -33,29 +31,20 @@ footer{padding:28px 0 40px;text-align:center}
 <svg id="scene" viewBox="0 0 400 300" role="img" aria-label="Party lights hanging above a hill at night"></svg></div>
 <div class="pay"><div class="w"><h2 id="lit"></h2>
 <p>Every family has a light. Yours switches on when your payment is received.</p>
-<div class="upi" id="upiBox" hidden><span>UPI ID<br><b id="upi"></b></span><button id="copy">Copy</button></div>
-<p id="noUpi">Your share and payment details will come to you on WhatsApp.</p>
-</div>
-</div>
-<section id="menu"></section><script src="menu.js"></script><footer class="w">See you all at the party!</footer>
+<p>Your share and payment details will come to you on WhatsApp.</p></div></div>
+<section id="menu"></section><script src="menu.js?v=2"></script>
+<footer class="w">See you all at the party!</footer>
 <script>
-// Change these four values any time, then save the file.
-const UPI = "";        // example: name@bank
-const WHATSAPP = "";   // with country code, example: 919800000000
+// Change PAID when more families pay, then save the file.
 const FAMILIES = 12;
 const PAID = 0;
 
 const $=i=>document.getElementById(i);
 $('lit').textContent=PAID>=FAMILIES?'All the lights are on!':`${PAID} of ${FAMILIES} lights are on`;
-if(UPI){$('upiBox').hidden=false;$('noUpi').hidden=true;$('upi').textContent=UPI}
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(UPI);$('copy').textContent='Copied'}catch{$('copy').textContent='Hold to copy'}};
-// To switch on more lights, change PAID above.
-// Each light is one family.
 const day=new Date('2027-01-01T00:00:00+05:30');
 const tick=()=>{const s=Math.max(0,day-Date.now())/6e4;$('d').textContent=Math.floor(s/1440);$('h').textContent=Math.floor(s/60)%24;$('m').textContent=Math.floor(s)%60;$('count').hidden=s===0};tick();setInterval(tick,15000);
-const C=['#ffc22e','#ff6fae','#3fd6c6','#ff8a4c','#c9a2ff'],rows=Math.ceil(FAMILIES/6);let s='';
-s+='<path d="M0 300V236Q70 214 120 170Q160 128 205 122Q250 124 290 172Q335 216 400 228V300Z" fill="#520a30"/><path d="M205 122Q250 124 290 172Q335 216 400 228V300H240Q262 200 205 122Z" fill="#3d0623"/><path d="M0 300V268Q110 236 220 262T400 256V300Z" fill="#2c0519"/>';
-for(let r=0;r<rows;r++){const k=Math.min(6,FAMILIES-r*6),y=14+r*62;s+=`<path d="M-4 ${y}Q200 ${y+34} 404 ${y}" fill="none" stroke="#1c0310" stroke-width="3"/>`;
-for(let i=0;i<k;i++){const t=(i+.5)/k,n=r*6+i,on=n<PAID,c=C[n%5];s+=`<g transform="translate(${t*400} ${y+68*t*(1-t)})">${on?`<circle class="halo" cy="24" r="28" fill="${c}"/>`:''}<rect x="-6" y="-2" width="12" height="10" rx="2" fill="#1c0310"/><path d="M-6 8C-8 15-13 18-13 26a13 13 0 0 0 26 0C13 18 8 15 6 8Z" fill="${on?c:'#ffffff1c'}" stroke="#ffd3e5" stroke-width="1.5"/>${on?'':'<path d="M-4 29l2-9 2 5 2-5 2 9" stroke="#ffd3e5" fill="none"/>'}</g>`}}
+const G='#F3BF4C',rows=Math.ceil(FAMILIES/6);let s='<path d="M0 300V236Q70 214 120 170Q160 128 205 122Q250 124 290 172Q335 216 400 228V300Z" fill="#4c4158"/><path d="M205 122Q250 124 290 172Q335 216 400 228V300H240Q262 200 205 122Z" fill="#3c3446"/><path d="M0 300V268Q110 236 220 262T400 256V300Z" fill="#2C2830"/>';
+for(let r=0;r<rows;r++){const k=Math.min(6,FAMILIES-r*6),y=14+r*62;s+=`<path d="M-4 ${y}Q200 ${y+34} 404 ${y}" fill="none" stroke="#1d1a20" stroke-width="3"/>`;
+for(let i=0;i<k;i++){const t=(i+.5)/k,on=r*6+i<PAID;s+=`<g transform="translate(${t*400} ${y+68*t*(1-t)})">${on?`<circle class="halo" cy="24" r="28" fill="${G}"/>`:''}<rect x="-6" y="-2" width="12" height="10" rx="2" fill="#1d1a20"/><path d="M-6 8C-8 15-13 18-13 26a13 13 0 0 0 26 0C13 18 8 15 6 8Z" fill="${on?G:'#ffffff1c'}" stroke="#e6dcee" stroke-width="1.5"/>${on?'':`<path d="M-4 29l2-9 2 5 2-5 2 9" stroke="${G}" fill="none"/>`}</g>`}}
 $('scene').innerHTML=s;
 </script></body></html>
