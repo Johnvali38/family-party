@@ -23,14 +23,14 @@ label{display:block;font-weight:600;font-size:15px}label>input,label>textarea,la
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{background:linear-gradient(var(--deep),var(--plum));color:#fff;padding-top:18px}
+header{--shade:linear-gradient(#2c2830a6,#2c283059 45%,#2c283000 72%);background:var(--shade),url(https://commons.wikimedia.org/wiki/Special:FilePath/Munnar_-_Lockhart_tea_plantation.jpg?width=1280) center/cover #3f5a2c;color:#fff;padding-top:18px;text-shadow:0 1px 6px #000000a6}@media(min-width:700px){header{background-image:var(--shade),url(https://commons.wikimedia.org/wiki/Special:FilePath/Munnar_-_Lockhart_tea_plantation.jpg?width=1920)}}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:start}
 h1{font-size:clamp(32px,8vw,44px)}
-header .soft{color:#ebe3f1}.top button{background:#ffffff1c;border-color:#ffffff40;color:#fff}
+header .soft{color:#fff}.top button{background:#2c2830b3;border-color:#ffffff66;color:#fff}
 #togo{font-weight:600;margin-top:10px}#togo .num{display:block;font-size:64px;line-height:.9;color:var(--sun)}
-#scene{display:block;width:100%;height:auto;max-height:260px;margin-top:-84px;overflow:visible}
+[data-tab=money] header{min-height:clamp(330px,34vw,480px)}
 header{overflow:hidden}
-body:not([data-tab=money]) :is(#togo,#scene){display:none}body:not([data-tab=money]) header{padding-bottom:18px}
+#scene,body:not([data-tab=money]) #togo{display:none}body:not([data-tab=money]) header{padding-bottom:18px}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;background:#d93025}.dot.yes{background:#1e9e54}.dot.part{background:#F3BF4C}
 #note{background:#fae3b0;color:#2C2830;padding:10px 16px;text-align:center}
 </style>
@@ -44,7 +44,7 @@ body:not([data-tab=money]) :is(#togo,#scene){display:none}body:not([data-tab=mon
 <style>
 main{padding-top:22px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .dash{display:grid;gap:14px}.dash>*{margin:0}.card{background:var(--panel);border-radius:18px;padding:16px}.card h2{font-size:21px}.card .head{margin-bottom:8px}.card .head button{min-height:44px}
-@media(min-width:760px){.dash{grid-template-columns:1fr 1fr;align-items:start}#tiles{align-self:stretch}}
+@media(min-width:760px){.dash{grid-template-columns:1fr 1fr;align-items:start}}
 #board{background:#2C2830;color:#fff;border-radius:18px;padding:18px 16px;display:grid;gap:16px}#board .soft{color:#d9cfe2}#board .up{display:flex;gap:16px;align-items:center}#board .up .num{font-size:clamp(30px,10vw,40px);color:var(--sun)}#board svg{flex:none;width:104px;height:104px}#board svg text{font:700 9px "Baloo 2",Mukta,sans-serif;fill:#fff;text-anchor:middle}
 #board .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;border-top:1px solid #ffffff2e;padding-top:14px}#board .three .num{font-size:clamp(19px,6vw,26px)}#board .late .num{color:#ff9d92}
 #tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{display:grid;color:var(--ink);text-decoration:none;justify-items:start;justify-content:start;align-content:start;text-align:left;border:0;background:var(--panel);border-radius:18px;padding:14px 16px;gap:4px;font-weight:600}.tile .num{font-size:30px;color:var(--link)}.tile .soft{font-weight:400}
@@ -93,7 +93,7 @@ summary{cursor:pointer;color:var(--link);font-weight:600;padding-block:10px}
 <div id="food"></div>
 <form class="add" id="foodF"><label>Item<input id="fdName" required maxlength="60" placeholder="Veg curry"></label>
 <label>Type<select id="fdPic"><option value="food">Food or drink</option><option value="tent">Arrangement</option></select></label><button class="main">Add item</button></form>
-<details style="margin-top:16px"><summary>Photo credits</summary><p class="soft">Photos from Wikimedia Commons, cropped.</p><ul id="cred" class="soft"></ul></details>
+<details style="margin-top:16px"><summary>Photo credits</summary><p class="soft">Photos from Wikimedia Commons, cropped. Green hills on top: Munnar, by <a href="https://commons.wikimedia.org/wiki/File:Munnar_-_Lockhart_tea_plantation.jpg" target="_blank" rel="noopener" style="color:inherit">Ingo Mehling</a>, CC BY-SA 4.0.</p><ul id="cred" class="soft"></ul></details>
 <input type="file" id="fdShot" accept="image/*" hidden aria-label="Food photo">
 </section>
 <section id="t-spend" hidden>
