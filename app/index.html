@@ -27,7 +27,7 @@ header{--shade:linear-gradient(#2c2830a6,#2c283073 40%,#2c283000 65%);background
 .top{display:flex;justify-content:space-between;gap:12px;align-items:start}
 h1{font-size:clamp(32px,8vw,44px)}
 header .soft{color:#fff}.top button{background:#2c2830b3;border-color:#ffffff66;color:#fff}
-#togo{font-weight:600;margin-top:10px}#togo .num{display:block;font-size:64px;line-height:.9;color:var(--sun)}
+#togo{display:flex;gap:22px;font-weight:600;margin-top:12px}#togo .num{display:block;font-size:clamp(46px,14vw,64px);line-height:.9;color:var(--sun);font-variant-numeric:tabular-nums}
 [data-tab=money] header{min-height:clamp(330px,104vw,430px)}
 header{overflow:hidden}
 #scene,body:not([data-tab=money]) #togo{display:none}body:not([data-tab=money]) header{padding-bottom:18px}
@@ -156,4 +156,4 @@ dialog::backdrop{background:#2C2830cc}dialog form,dialog .g{display:grid;gap:14p
 <div class="chips" id="tones"></div><label>Message<textarea id="rMsg" rows="9"></textarea></label>
 <a class="btn wa" id="rGo" target="_blank" rel="noopener">Open in WhatsApp</a>
 <div class="row"><button type="button" data-x>Close</button><button type="button" id="rCopy">Copy</button><button type="button" id="rNext">Next</button></div></div></dialog>
-<script src="app.js?v=8"></script></body></html>
+<script src="app.js?v=9"></script></body></html>
