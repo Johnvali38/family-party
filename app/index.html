@@ -30,15 +30,15 @@ header .soft{color:#ebe3f1}.top button{background:#ffffff1c;border-color:#ffffff
 #lights{display:block;width:100%;margin-top:10px}#lights g{cursor:pointer}
 #lights text{font:600 13px Mukta,sans-serif;fill:#ffffff;text-anchor:middle}
 .lit .halo{animation:gl 3s ease-in-out infinite alternate}@keyframes gl{from{opacity:.2}to{opacity:.38}}
-.sum{display:flex;justify-content:space-between;align-items:end;gap:12px;padding-block:8px 18px}
-.sum .num{font-size:34px;color:var(--sun)}.sum div:last-child{text-align:right}
+.sum{padding-block:8px 18px}.cash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.sum .num{font-size:clamp(22px,7vw,34px);color:var(--sun)}.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:10px;background:#d93025}.dot.yes{background:#1e9e54}.dot.part{background:#F3BF4C}
 #note{background:#fae3b0;color:#2C2830;padding:10px 16px;text-align:center}
 </style>
 <div id="note" role="status">Opening your list…</div>
 <header><div class="wrap">
-<div class="top"><div><h1 id="pname">Family party</h1><p class="soft" id="pmeta">Set the date, share and UPI ID</p></div><button id="setBtn">Party details</button></div>
+<div class="top"><div><h1 id="pname">Family party</h1><p class="soft" id="pmeta">Set the date and place</p></div><button id="setBtn">Party details</button></div>
 <svg id="lights" height="150" aria-hidden="true"></svg>
-<div class="sum"><div><div class="num" id="got">₹0</div><p class="soft" id="target">collected</p></div><div><div class="num" id="cnt">0 / 0</div><p class="soft">families paid</p></div></div>
+<div class="sum"><div class="cash"><div><div class="num" id="got">₹0</div><p class="soft">collected</p></div><div><div class="num" id="spent">₹0</div><p class="soft">spent</p></div><div><div class="num" id="bal">₹0</div><p class="soft" id="balL">remaining</p></div></div><p class="soft" id="target"></p></div>
 </div></header>
 <style>
 main{padding-top:22px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
@@ -47,13 +47,13 @@ main{padding-top:22px}.head{display:flex;justify-content:space-between;align-ite
 .m h3{overflow-wrap:anywhere}.m .row{grid-column:1/-1;margin-top:8px}.m .row>*{flex:1 1 auto;padding-inline:10px}
 .who{background:none;border:0;padding:0;min-height:44px;justify-content:start;text-align:left;display:block;width:100%;color:inherit}
 .tag{align-self:start;font-weight:700;font-size:15px;padding:4px 12px;border-radius:99px;border:1px solid var(--soft)}
-.paid{background:var(--sun);border-color:var(--sun);color:#2C2830}.part{border-style:dashed}
+.tag.paid{background:var(--sun);border-color:var(--sun);color:#2C2830}.tag.yes{background:#1a7f43;border-color:#1a7f43;color:#fff}.tag.no{border-color:#d93025;color:light-dark(#b3261e,#ffb4ab)}
 .empty{background:var(--panel);border:1px dashed var(--soft);border-radius:16px;padding:22px;display:grid;gap:12px;justify-items:start}
 </style>
 <main class="wrap">
 <section id="t-money">
 <div class="head"><h2>Who has paid</h2><button id="addBtn">Add family</button></div>
-<button class="wa" id="remAll" style="width:100%" hidden></button>
+<button id="nums" style="width:100%;margin-bottom:10px" hidden>Load WhatsApp numbers from file</button><button class="wa" id="remAll" style="width:100%" hidden></button>
 <div class="filters" id="filters" hidden><button data-f="all" aria-pressed="true">All</button><button data-f="no" aria-pressed="false">Not paid</button><button data-f="yes" aria-pressed="false">Paid</button></div>
 <input id="find" type="search" placeholder="Search a name" aria-label="Search a name" hidden>
 <div id="list" style="margin-top:12px"></div>
@@ -66,11 +66,11 @@ main{padding-top:22px}.head{display:flex;justify-content:space-between;align-ite
 summary{cursor:pointer;color:var(--link);font-weight:600;padding-block:10px}
 .add{display:grid;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .j{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding-block:8px}.j input{width:24px;min-height:24px;height:24px;flex:none;accent-color:#6B587C}.j label{flex:1;display:flex;gap:12px;align-items:center;min-height:44px;overflow-wrap:anywhere}.done span{text-decoration:line-through;opacity:.65}
-.bal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-block:14px}.bal .num{font-size:clamp(19px,5.6vw,28px)}
+.j .num{font-size:19px}
 </style>
 <section id="t-place" hidden>
-<div class="head"><h2>Where shall we go?</h2><button id="poll" hidden>Ask the family</button></div>
-<p class="soft">Add two or three places, note who wants which, then choose the winner.</p>
+<div class="head"><h2>Place</h2><button id="poll" hidden>Ask the family</button></div>
+<p class="soft" id="plHint">Add two or three places, note who wants which, then choose the winner.</p>
 <div id="places" style="margin-top:12px"></div>
 <form class="add" id="placeF"><label>Place<input id="plName" required maxlength="80" placeholder="Farmhouse, restaurant, someone's home"></label>
 <div class="two"><label>Cost per person ₹<input id="plCost" type="number" min="0" inputmode="numeric"></label><label>Note<input id="plNote" maxlength="120" placeholder="Parking, pool, veg"></label></div><button class="main">Add place</button></form>
@@ -88,32 +88,38 @@ summary{cursor:pointer;color:var(--link);font-weight:600;padding-block:10px}
 <details style="margin-top:16px"><summary>Photo credits</summary><p class="soft">Photos from Wikimedia Commons, cropped.</p><ul id="cred" class="soft"></ul></details>
 <input type="file" id="fdShot" accept="image/*" hidden aria-label="Food photo">
 </section>
+<section id="t-spend" hidden>
+<div class="head"><h2>Spending</h2><button id="spShare" hidden>Share accounts</button></div>
+<div id="spends"></div>
+<form class="add" id="spF"><label>Spent on<input id="spText" required maxlength="80" placeholder="Chicken, tent, water bottles"></label>
+<div class="two"><label>Amount ₹<input id="spAmt" type="number" min="0" step="any" inputmode="decimal" required></label><label>Paid by<input id="spWho" maxlength="40"></label></div><button class="main" id="spGo">Add spending</button></form>
+</section>
 <section id="t-jobs" hidden>
-<div class="head"><h2>Jobs and spending</h2><button id="usual" hidden>Add usual jobs</button></div>
-<div class="bal"><div><div class="num" id="b1"></div><p class="soft">collected</p></div><div><div class="num" id="b2"></div><p class="soft">planned cost</p></div><div><div class="num" id="b3"></div><p class="soft" id="b3l">left over</p></div></div>
+<div class="head"><h2>Jobs</h2>
+<button id="usual" hidden>Add usual jobs</button></div>
 <div id="jobs"></div>
 <form class="add" id="jobF"><label>Job<input id="jbText" required maxlength="100" placeholder="Order the cake"></label>
-<div class="two"><label>Who does it<input id="jbWho" maxlength="40"></label><label>Cost ₹<input id="jbCost" type="number" min="0" inputmode="numeric"></label></div><button class="main">Add job</button></form>
+<label>Who does it<input id="jbWho" maxlength="40"></label><button class="main">Add job</button></form>
 </section>
 </main>
 <style>
 nav{position:fixed;inset:auto 0 0;background:var(--deep);display:flex;justify-content:center;padding:8px 8px max(8px,env(safe-area-inset-bottom));gap:6px;z-index:2}
-nav button{flex:1;padding-inline:4px;max-width:220px;background:none;border:0;color:#ebe3f1}nav [aria-current=page]{background:var(--sun);color:#2C2830}
+nav button{flex:1 1 auto;font-size:15px;padding-inline:4px;max-width:220px;background:none;border:0;color:#ebe3f1}nav [aria-current=page]{background:var(--sun);color:#2C2830}
 dialog{border:0;border-radius:20px;padding:20px;width:min(480px,calc(100vw - 24px));max-height:88dvh;overflow:auto;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#2C2830cc}dialog form,dialog .g{display:grid;gap:14px}dialog .row>*{flex:1}
 #shotImg{max-width:100%;max-height:300px;border-radius:12px;justify-self:center}
 #toast{position:fixed;left:16px;right:16px;bottom:84px;margin:auto;max-width:440px;background:#2C2830;color:#fff;border:1px solid var(--sun);border-radius:12px;padding:12px 16px;z-index:9;text-align:center}
 .err{color:light-dark(#b00020,#ffb0b0);font-weight:600}
 </style>
-<nav aria-label="Sections"><button data-t="money" aria-current="page">Money</button><button data-t="place">Place</button><button data-t="food">Food</button><button data-t="jobs">Jobs</button></nav>
+<nav aria-label="Sections"><button data-t="money" aria-current="page">Money</button><button data-t="spend">Spending</button><button data-t="place">Place</button><button data-t="food">Food</button><button data-t="jobs">Jobs</button></nav>
 <div id="toast" role="status" hidden></div>
 <input type="file" id="shot" accept="image/*" hidden aria-label="Payment screenshot">
 <dialog id="dSet" aria-labelledby="s0"><form id="setF"><h2 id="s0">Party details</h2>
 <label>Party name<input id="sName" maxlength="60" placeholder="Sharma family get-together"></label>
 <div class="two"><label>Party date<input id="sDate" type="date"></label><label>Pay before<input id="sDue" type="date"></label></div>
 <label>Place<input id="sPlace" maxlength="80" placeholder="Decide later in Place"></label>
-<div class="two"><label>Usual share per person ₹<input id="sShare" type="number" min="0" inputmode="numeric"></label><label>Country code<input id="sCc" inputmode="numeric" maxlength="4"></label></div>
-<label>UPI ID for payment<input id="sUpi" maxlength="80" placeholder="name@bank" autocapitalize="none"></label>
+<div class="two"><label>Amount per person ₹<input id="sShare" type="number" min="0" inputmode="numeric"></label>
+<label>Country code<input id="sCc" inputmode="numeric" maxlength="4"></label></div>
 <label>Your name<input id="sHost" maxlength="40"></label>
 <div class="row"><button type="button" data-x>Cancel</button><button class="main">Save</button></div>
 <p class="soft">Everything is saved only on this phone. Keep a backup so you do not lose it.</p>
@@ -136,4 +142,4 @@ dialog::backdrop{background:#2C2830cc}dialog form,dialog .g{display:grid;gap:14p
 <div class="chips" id="tones"></div><label>Message<textarea id="rMsg" rows="9"></textarea></label>
 <a class="btn wa" id="rGo" target="_blank" rel="noopener">Open in WhatsApp</a>
 <div class="row"><button type="button" data-x>Close</button><button type="button" id="rCopy">Copy</button><button type="button" id="rNext">Next</button></div></div></dialog>
-<script src="app.js"></script></body></html>
+<script src="app.js?v=3"></script></body></html>
